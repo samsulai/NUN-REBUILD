@@ -61,6 +61,17 @@ function StudentServices() {
             <Reveal key={card.title}>
               <Accordion title={card.title}>
                         <div className="space-y-4 px-6 py-6 text-[19px] leading-[30px] text-[#333435]">
+                          {card.image && (
+                            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                              <Image
+                                src={card.image}
+                                alt={card.imageAlt ?? ""}
+                                fill
+                                sizes="(min-width: 1024px) 896px, 100vw"
+                                className="object-cover"
+                              />
+                            </div>
+                          )}
                           {card.paragraphs.map((p) => (
                             <p key={p.slice(0, 30)}>{p}</p>
                           ))}

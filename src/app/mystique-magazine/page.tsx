@@ -15,6 +15,13 @@ function MystiqueMagazine() {
       pdfSrc="/mystique-magazine.pdf"
       reportLabel="Mystique Magazine, Volume 1, 2024"
       fileSize="5.8 MB"
+      about={{
+        items: [
+          { label: "Features", text: "Student-written features, interviews and campus stories." },
+          { label: "Creative work", text: "Photography, art and creative writing from the student body." },
+          { label: "Coverage", text: "Events, clubs and campus life throughout the year." },
+        ],
+      }}
     />
   )
 }

@@ -27,6 +27,7 @@ const rawPages: SearchEntry[] = [
   { label: "Employability Report", to: "/employability-report", group: "Page" },
   { label: "Fraud Disclaimer", to: "/fraud-disclaimer", group: "Page" },
   { label: "Honoris Impact Report 2025", to: "/honoris-impact-report", group: "Page" },
+  { label: "Honoris United Universities", to: "/honoris-united-universities", group: "Page" },
   { label: "Mystique Magazine", to: "/mystique-magazine", group: "Page" },
   { label: "News & Events", to: "/news", group: "Page" },
   { label: "Nile Consult & Services Ltd.", to: "https://nileconsultservices.com/", group: "Page" },

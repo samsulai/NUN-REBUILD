@@ -13,7 +13,16 @@ const overlayClasses: Record<OverlayLevel, { base: string; gradient: string }> =
   subtle: { base: "bg-black/11", gradient: "from-black/30 via-black/11" },
 }
 
-const slides = [
+type Slide = {
+  image: string
+  title: string
+  description: string
+  cta: { label: string; to: string }
+  imagePosition?: string
+  overlay?: OverlayLevel
+}
+
+const slides: Slide[] = [
   {
     image: "/kdqcmr9vp8hfuf.jpg",
     title: "Join a legacy of excellence",
@@ -22,21 +31,21 @@ const slides = [
     cta: { label: "Read the Employability Report", to: "/employability-report" },
   },
   {
+    // Right-trimmed crop of nile-colour-fest.jpg so the students sit clear of the left-aligned copy.
+    image: "/colour-fest-banner.jpg",
+    title: "Life at Nile goes beyond the classroom",
+    description:
+      "From Colour Fest to clubs, sports, and cultural events, there's always something happening on campus.",
+    cta: { label: "Explore Student Life", to: "/student-services" },
+    overlay: "strong" as OverlayLevel,
+  },
+  {
     image: "/campus-aerial.webp",
     title: "Take a virtual tour of our campus",
     description:
       "Explore our facilities, faculties, and campus life from anywhere in the world, before you visit in person.",
     cta: { label: "Take the Virtual Tour", to: "/virtual-tour" },
     overlay: "strong" as OverlayLevel,
-  },
-  {
-    image: "/students-group.webp",
-    title: "Find the right programme for you",
-    description:
-      "Explore undergraduate and postgraduate degrees across engineering, business, sciences, and the humanities.",
-    cta: { label: "Explore Programmes", to: "/undergraduate" },
-    imagePosition: "center 20%",
-    overlay: "light" as OverlayLevel,
   },
   {
     image: "/hero-campus-students.webp",

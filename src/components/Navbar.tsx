@@ -30,7 +30,7 @@ const aboutDropdown: Dropdown = {
     {
       heading: "Community",
       links: [
-        { label: "Honoris United Universities", to: null },
+        { label: "Honoris United Universities", to: "/honoris-united-universities" },
         { label: "Alumni", to: "/alumni" },
         { label: "TEDx Nile University", to: "https://tedx.nileuniversity.edu.ng/" },
         { label: "Our Partners", to: "/partners" },

@@ -20,6 +20,7 @@ const staticRoutes: {
   { path: "/organisation-chart", priority: 0.4, changeFrequency: "monthly" },
   { path: "/employability-report", priority: 0.5, changeFrequency: "yearly" },
   { path: "/honoris-impact-report", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/honoris-united-universities", priority: 0.5, changeFrequency: "monthly" },
   { path: "/alumni", priority: 0.5, changeFrequency: "monthly" },
   { path: "/partners", priority: 0.6, changeFrequency: "monthly" },
   { path: "/academic-calendar", priority: 0.6, changeFrequency: "monthly" },

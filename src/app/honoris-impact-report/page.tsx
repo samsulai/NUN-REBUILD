@@ -15,6 +15,13 @@ function HonorisImpactReport() {
       pdfSrc="/honoris-impact-report-2025.pdf"
       reportLabel="Honoris Impact Report 2025"
       fileSize="8 MB"
+      about={{
+        items: [
+          { label: "Network impact", text: "Impact across Honoris United Universities' member institutions." },
+          { label: "Outcomes", text: "Student outcomes, research output and community engagement." },
+          { label: "Nile's role", text: "Where Nile University fits within this pan-African network." },
+        ],
+      }}
     />
   )
 }

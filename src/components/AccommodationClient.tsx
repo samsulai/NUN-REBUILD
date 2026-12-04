@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import Image from "next/image"
 import { ArrowRight, Check } from "lucide-react"
 import Accordion from "@/components/Accordion"
@@ -198,6 +198,21 @@ function AccommodationClient() {
         <Reveal>
           <p className={eyebrow}>How to apply</p>
           <h2 className={sectionHeading}>Three steps to secure your room</h2>
+        </Reveal>
+        <Reveal>
+          <div className="mt-10 hidden items-end sm:flex">
+            {applyGroups.map((group, i) => (
+              <Fragment key={group.title}>
+                {i > 0 && <div className="mb-7 h-0.5 flex-1 border-t-2 border-dashed border-navy/30" />}
+                <div className="flex w-32 flex-shrink-0 flex-col items-center text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-navy text-lg font-bold text-navy">
+                    {i + 1}
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-navy">{group.title}</p>
+                </div>
+              </Fragment>
+            ))}
+          </div>
         </Reveal>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {applyGroups.map((group, i) => (

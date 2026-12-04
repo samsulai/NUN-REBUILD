@@ -8,6 +8,7 @@
   --color-sand: #f7f4ed;
   --color-pink: #ed2777;
   --color-mustard: #e1ad02;
+  --color-dark: #323334;
   --text-base: 19px;
   --text-base--line-height: 30px;
 }
@@ -27,6 +28,15 @@ h1, h2, h3, h4, h5, h6 {
   }
   to {
     transform: scale(1.08);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 

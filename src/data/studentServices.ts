@@ -1,6 +1,8 @@
 export type Service = {
   title: string
   paragraphs: string[]
+  image?: string
+  imageAlt?: string
   list?: { heading: string; items: string[]; columns?: boolean }
   closing?: string
   to: string | null
@@ -48,6 +50,8 @@ export const services: Service[] = [
   },
   {
     title: "Clubs and Student Activities",
+    image: "/nile-colour-fest.jpg",
+    imageAlt: "Students celebrating at the Nile Colour Fest campus event",
     paragraphs: [
       "Student life at Nile University of Nigeria is enriched through participation in clubs, events, competitions and extracurricular activities. The Clubs and Student Activities Unit provides opportunities for students to develop leadership skills, explore their interests, build lasting friendships and contribute to the University community.",
       "Students can participate in signature events such as Nile Fashion Week, talent showcases, cultural nights, workshops and community initiatives that encourage creativity, collaboration and personal growth.",

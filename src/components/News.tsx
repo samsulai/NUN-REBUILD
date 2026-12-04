@@ -1,62 +1,66 @@
 import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import Reveal from "./Reveal"
+import { getPostsPage, WP_CATEGORY } from "@/lib/wordpress"
 
-const items = [
-  {
-    tag: "News",
-    image: "/l1.jpeg",
-    date: "Jul 2026",
-    headline: "Nile University places 3rd at the JAMB National Tertiary Admissions Performance Merit Awards",
-  },
-  {
-    tag: "News",
-    image: "/l2.jpeg",
-    date: "Mar 2021",
-    headline: "Nile University joins Honoris United Universities, Africa's largest private higher education network",
-  },
-  {
-    tag: "News",
-    image: "/l3.jpeg",
-    date: "Jun 2026",
-    headline: "Nile University medical graduates recognised by the UK General Medical Council",
-  },
-]
+async function News() {
+  const { posts } = await getPostsPage(WP_CATEGORY.news, 1, 3)
+  if (posts.length === 0) return null
 
-function News() {
   return (
-    <section className="bg-gray-50 px-6 py-16 md:px-10">
+    <section className="bg-[#f8f9fb] px-6 py-16 md:px-10">
       <Reveal>
-        <div className="mx-auto flex max-w-7xl items-baseline justify-between">
-          <h2 className="text-[48px] font-semibold not-italic leading-[48px] text-navy">Latest news and events</h2>
-          <a href="#" className="text-lg text-gray-500 hover:text-navy">
-            View all ›
-          </a>
+        <div className="mx-auto flex max-w-7xl items-end justify-between">
+          <div>
+            <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-navy">
+              Stay informed
+            </p>
+            <h2 className="text-[40px] font-bold leading-[44px] text-navy md:text-[44px]">
+              News &amp; Events
+            </h2>
+          </div>
+          <Link
+            href="/news"
+            className="hidden items-center gap-1.5 font-semibold text-navy hover:text-gold md:inline-flex"
+          >
+            All News
+            <ArrowRight className="h-4 w-4" strokeWidth={2.25} />
+          </Link>
         </div>
       </Reveal>
-      <div className="mx-auto mt-6 grid max-w-7xl gap-5 md:grid-cols-3">
-        {items.map((item, i) => (
-          <Reveal key={item.headline} delay={i * 100}>
-            <div className="group">
-              <div className="relative mb-3 h-64 overflow-hidden rounded-lg">
+
+      <div className="mx-auto mt-10 grid max-w-7xl gap-8 md:grid-cols-3">
+        {posts.map((item, i) => (
+          <Reveal key={item.slug} delay={i * 100} className="h-full">
+            <Link
+              href={`/news/${item.slug}`}
+              className="group flex h-full flex-col transition-transform duration-300 hover:-translate-y-1"
+            >
+              <div className="relative mb-4 block aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={item.image}
-                  alt=""
+                  alt={item.title}
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-2 top-2 rounded bg-navy px-2 py-0.5 text-xs font-medium text-white">
-                  {item.tag}
-                </span>
               </div>
-              <p className="mb-1 text-base text-gray-400">{item.date}</p>
-              <p className="mb-2 text-lg font-medium leading-snug text-navy">
-                {item.headline}
+              <p className="mb-3 text-sm text-gray-500">{item.date}</p>
+              <h3 className="mb-2 line-clamp-3 text-[20px] font-semibold leading-[27px] text-navy group-hover:text-gold">
+                {item.title}
+              </h3>
+              <p className="mb-4 line-clamp-2 text-[14px] leading-[23.1px] text-[#666666]">
+                {item.excerpt}
               </p>
-              <a href="#" className="text-base text-gray-400 hover:text-navy">
-                Read more
-              </a>
-            </div>
+              <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                Read More
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                  strokeWidth={2.25}
+                />
+              </span>
+            </Link>
           </Reveal>
         ))}
       </div>

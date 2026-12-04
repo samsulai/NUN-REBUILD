@@ -99,6 +99,19 @@ function EmailGate({
   )
 }
 
+function AboutNote({ items }: { items: { label: string; text: string }[] }) {
+  return (
+    <div className="mb-10 border-l-4 border-navy bg-[#f8f9fb] px-5 py-4 text-[16px] leading-[27px] text-[#333435]">
+      {items.map((item) => (
+        <p key={item.label}>
+          <span className="font-bold">{item.label}: </span>
+          {item.text}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 function PdfReportPage({
   title,
   description,
@@ -107,6 +120,7 @@ function PdfReportPage({
   fileSize,
   requireEmail,
   leadEndpoint,
+  about,
 }: {
   title: string
   description: string
@@ -115,6 +129,7 @@ function PdfReportPage({
   fileSize: string
   requireEmail?: boolean
   leadEndpoint?: string
+  about?: { items: { label: string; text: string }[] }
 }) {
   const storageKey = `lead-unlocked:${pdfSrc}`
   const [unlocked, setUnlocked] = useState(() => !requireEmail)
@@ -160,6 +175,11 @@ function PdfReportPage({
       </div>
 
       <div className="mx-auto max-w-5xl px-6 py-14 md:px-10 md:py-20">
+        {about && (
+          <Reveal>
+            <AboutNote items={about.items} />
+          </Reveal>
+        )}
         {!unlocked && requireEmail && leadEndpoint ? (
           <Reveal>
             <EmailGate reportLabel={reportLabel} leadEndpoint={leadEndpoint} onUnlock={handleUnlock} />
