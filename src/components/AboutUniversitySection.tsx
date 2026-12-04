@@ -73,8 +73,8 @@ function AboutUniversitySection() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-[110px]">
           <Reveal>
             <div className="relative">
-              <div className="absolute -bottom-5 -right-5 hidden h-2/3 w-2/3 bg-gold md:block" />
-              <div className="relative aspect-[3/2] w-full overflow-hidden">
+              <div className="absolute -bottom-5 -right-5 hidden h-[85%] w-[85%] rounded-2xl bg-gold md:block" />
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl">
                 <Image
                   src="/students-group.webp"
                   alt="Nile University of Nigeria students"
@@ -87,32 +87,32 @@ function AboutUniversitySection() {
           </Reveal>
 
           <Reveal delay={100}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-0.5 w-8 bg-gold" />
+              <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-navy">
+                About Nile
+              </span>
+            </div>
             <h2 className="mb-5 text-[32px] font-bold leading-[38px] text-navy md:text-[40px] md:leading-[46px]">
               Welcome to Nile University of Nigeria
             </h2>
-            <div className="mb-8 space-y-4 text-[17px] leading-[28px] text-navy/80">
+            <div className="mb-8 space-y-4 text-[17px] leading-[28px] text-dark">
               <p>
                 Nile University of Nigeria educates people to be the best they can be. Our
                 undergraduate and postgraduate students study practical, career-focused
-                programmes that prepare them for the world of work, backed by strong business
-                links that give our graduates among the highest records for employment in the
-                region.
+                programmes that prepare them for the world of work.
               </p>
               <p>
                 As a member institution of the Honoris United Universities network, Nile
-                University combines rigorous academics with real industry connections &mdash;
-                joining forces with employers, businesses and research organisations to open
-                doors our graduates are ready to walk through.
+                combines rigorous academics with real industry connections.
               </p>
             </div>
             <Link
               href="/vice-chancellors-welcome"
-              className="group inline-flex items-center gap-2 bg-navy px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-navy-light"
+              className="group inline-flex items-center gap-2 border-l-[6px] border-gold bg-navy px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-navy-light"
             >
               Explore More
-              <span className="flex h-5 w-5 items-center justify-center rounded-full border border-white">
-                <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.5} />
-              </span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.5} />
             </Link>
           </Reveal>
         </div>
