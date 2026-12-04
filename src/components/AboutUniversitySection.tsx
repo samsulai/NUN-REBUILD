@@ -73,7 +73,7 @@ function AboutUniversitySection() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-[110px]">
           <Reveal>
             <div className="relative">
-              <div className="absolute -bottom-5 -right-5 hidden h-2/3 w-2/3 bg-navy md:block" />
+              <div className="absolute -bottom-5 -right-5 hidden h-2/3 w-2/3 bg-gold md:block" />
               <div className="relative aspect-[3/2] w-full overflow-hidden">
                 <Image
                   src="/students-group.webp"

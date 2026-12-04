@@ -27,9 +27,8 @@ function AnnouncementBar() {
 
   const slide = slides[active]
 
-  // Slightly deeper than brand pink (#ed2777) so white 16px text passes WCAG AA (4.7:1).
   return (
-    <div className="bg-[#db1f6d] px-10 py-4 text-center text-white">
+    <div className="bg-pink px-10 py-4 text-center text-white">
       <p
         key={active}
         className="animate-fade-in-up font-semibold text-[16px] leading-[16px] tracking-wide"
