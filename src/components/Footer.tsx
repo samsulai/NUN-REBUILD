@@ -56,6 +56,24 @@ function Footer() {
 
   return (
     <footer className="bg-navy">
+      <div className="border-b border-white/20">
+        <div className="mx-auto flex max-w-screen-2xl flex-col gap-8 px-6 py-14 md:flex-row md:items-center md:justify-between md:px-10">
+          <div>
+            <h2 className="mb-3 text-[30px] font-bold leading-tight text-white md:text-[40px]">
+              Ready to Begin Your Journey?
+            </h2>
+            <p className="text-[17px] leading-[28px] text-white/80">
+              Take the first step toward a world-class education at Nile University of Nigeria.
+            </p>
+          </div>
+          <Link
+            href="/undergraduate"
+            className="inline-block shrink-0 self-start border-l-[6px] border-gold bg-white px-8 py-3 text-base font-semibold text-navy transition-colors hover:bg-[#eef2fb] md:self-auto"
+          >
+            Apply Now
+          </Link>
+        </div>
+      </div>
       <div className="mx-auto grid max-w-screen-2xl gap-10 px-6 py-14 md:px-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Image

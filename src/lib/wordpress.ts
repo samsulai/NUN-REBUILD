@@ -154,7 +154,7 @@ function mapListPost(
   return {
     slug: raw.slug,
     title: decodeEntities(raw.title.rendered),
-    excerpt: stripHtml(raw.excerpt.rendered),
+    excerpt: truncateAtWord(stripHtml(raw.excerpt.rendered), 160),
     content: "",
     date: formatDate(raw.date),
     author: authors.get(raw.author) ?? "Nile University of Nigeria",
@@ -276,6 +276,11 @@ function mapStaffProfile(raw: WPRawStaff, imageUrl: string | null): StaffProfile
   }
 }
 
+/** WP has the wrong featured image set on these staff posts (confirmed: each one's photo is
+ * actually a different staff member's). Suppressed here until corrected at the source, so the
+ * profile falls back to no photo rather than showing the wrong person. */
+const STAFF_SLUGS_WITH_MISATTRIBUTED_PHOTO = new Set(["dr-omotosho-azeez-olalekan-2"])
+
 export async function getStaffBySlug(slug: string): Promise<StaffProfile | null> {
   const raw = await wpFetch<WPRawStaff[]>(
     `/staff?slug=${encodeURIComponent(slug)}&_fields=slug,title,content,featured_media,acf`
@@ -284,7 +289,7 @@ export async function getStaffBySlug(slug: string): Promise<StaffProfile | null>
   if (!person) return null
 
   let imageUrl: string | null = null
-  if (person.featured_media > 0) {
+  if (person.featured_media > 0 && !STAFF_SLUGS_WITH_MISATTRIBUTED_PHOTO.has(slug)) {
     const media = await wpFetch<{ source_url?: string }>(
       `/media/${person.featured_media}?_fields=source_url`
     )
@@ -365,9 +370,12 @@ type WPRawCourseDetail = {
 
 const DEFAULT_COURSE_IMAGE = "/kdqcmr9vp8hfuf.jpg"
 
+/** Also strips WordPress's own pre-truncated trailing "[…]"/ellipsis (a no-op on text that
+ * doesn't have one) so re-cutting doesn't inherit WP's mid-word cut point. */
 function truncateAtWord(text: string, maxLength: number): string {
-  if (text.length <= maxLength) return text
-  const cut = text.slice(0, maxLength)
+  const clean = text.replace(/\s*\[?…\]?\s*$/, "").trim()
+  if (clean.length <= maxLength) return clean
+  const cut = clean.slice(0, maxLength)
   const lastSpace = cut.lastIndexOf(" ")
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : maxLength)}…`
 }

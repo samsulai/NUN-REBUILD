@@ -16,6 +16,14 @@ function EmployabilityReport() {
       pdfSrc="/employability-report-2025.pdf"
       reportLabel="Employability Report 2025"
       fileSize="2.5 MB"
+      about={{
+        items: [
+          { label: "Outcomes", text: "Graduate employment outcomes and destinations after leaving Nile University." },
+          { label: "Partnerships", text: "Employer partnerships and placement programmes that support career readiness." },
+          { label: "Skills", text: "The skills and competencies employers say set Nile graduates apart." },
+          { label: "Breakdown", text: "A sector-by-sector look at where Nile graduates are building their careers." },
+        ],
+      }}
     />
   )
 }

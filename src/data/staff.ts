@@ -279,7 +279,7 @@ export const staffFaculties: StaffFaculty[] = [
           { name: "Dr. George Mangse", title: "Senior Lecturer", slug: "dr-george-mangse", image: "https://nileuniversity.edu.ng/wp-content/uploads/lecturer.avif" },
           { name: "Dr. Gloria Ezeagu", title: "Lecturer I", slug: null, image: null },
           { name: "Dr. Esther Chiadikobi", title: "Lecturer I", slug: null, image: null },
-          { name: "Dr. Olalekan Azeez Omotosho", title: "Lecturer II", slug: "dr-omotosho-azeez-olalekan-2", image: "https://nileuniversity.edu.ng/wp-content/uploads/2024/07/Dr.-Sharafadeen-Adetunji-ADENIJI.avif" },
+          { name: "Dr. Olalekan Azeez Omotosho", title: "Lecturer II", slug: "dr-omotosho-azeez-olalekan-2", image: null },
           { name: "Dr. Abdullahi Hassan Ndanusa", title: "Lecturer II", slug: null, image: null },
         ],
       },

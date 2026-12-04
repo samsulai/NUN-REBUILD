@@ -28,7 +28,7 @@ function AnnouncementBar() {
   const slide = slides[active]
 
   return (
-    <div className="bg-navy px-10 py-4 text-center text-white">
+    <div className="bg-pink px-10 py-4 text-center text-white">
       <p
         key={active}
         className="animate-fade-in-up font-semibold text-[16px] leading-[16px] tracking-wide"
@@ -36,7 +36,7 @@ function AnnouncementBar() {
         {slide.text}{" "}
         <a
           href={slide.href}
-          className="underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-light"
+          className="underline decoration-white/60 decoration-2 underline-offset-4 transition-colors hover:decoration-white"
         >
           {slide.linkLabel}
         </a>
