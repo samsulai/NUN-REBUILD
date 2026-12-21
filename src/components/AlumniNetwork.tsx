@@ -9,7 +9,7 @@ function AlumniNetwork() {
     <section className="bg-white px-6 py-16 md:px-10 md:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
         <Reveal>
-          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
+          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.2em] text-navy">
             Alumni Network
           </p>
           <h2 className="mb-5 text-[32px] font-bold leading-[38px] text-navy md:text-[40px] md:leading-[46px]">

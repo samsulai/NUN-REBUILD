@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowRight, Search, X } from "lucide-react"
 import type { SearchEntry } from "../data/siteIndex"
+import { lockScroll } from "@/lib/scrollLock"
 
 const groupLabel: Record<SearchEntry["group"], string> = {
   Page: "Page",
@@ -66,12 +67,11 @@ function SearchOverlay({
     const frame = requestAnimationFrame(() => inputRef.current?.focus())
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
     document.addEventListener("keydown", onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = "hidden"
+    const unlock = lockScroll()
     return () => {
       cancelAnimationFrame(frame)
       document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = prev
+      unlock()
     }
   }, [open, onClose])
 

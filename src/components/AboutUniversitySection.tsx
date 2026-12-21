@@ -1,11 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Award, GraduationCap, TrendingUp, Users } from "lucide-react"
 import Reveal from "./Reveal"
 import { useInView } from "../hooks/useInView"
+import { useCountUp } from "../hooks/useCountUp"
 
 const stats = [
   { value: 13000, suffix: "+", label: "Alumni", icon: Users },
@@ -27,35 +27,12 @@ function StatItem({
   icon: typeof Users
   inView: boolean
 }) {
-  const [display, setDisplay] = useState(0)
-
-  useEffect(() => {
-    if (!inView) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(value)
-      return
-    }
-
-    let frame: number
-    let start: number | null = null
-    const duration = 1600
-
-    const step = (timestamp: number) => {
-      if (start === null) start = timestamp
-      const progress = Math.min((timestamp - start) / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setDisplay(Math.round(eased * value))
-      if (progress < 1) frame = requestAnimationFrame(step)
-    }
-
-    frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
-  }, [inView, value])
+  const display = useCountUp(value, inView)
 
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
       <Icon className="h-8 w-8 text-white" strokeWidth={1.75} />
-      <div className="text-4xl font-bold text-white md:text-5xl">
+      <div className="text-4xl font-bold tabular-nums text-white md:text-5xl">
         {display.toLocaleString()}
         {suffix}
       </div>

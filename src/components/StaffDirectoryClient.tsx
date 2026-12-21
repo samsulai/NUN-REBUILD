@@ -1,50 +1,61 @@
 "use client"
 
-import { useMemo, useState } from "react"
-import { Search, User } from "lucide-react"
+import { useMemo, useState, type ReactNode } from "react"
+import { ChevronDown, Search } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import Accordion from "@/components/Accordion"
 import Reveal from "@/components/Reveal"
 import { staffFaculties, type StaffPerson } from "@/data/staff"
 
+/** Initials for staff without a photo, ignoring honorifics like Prof./Dr./Engr. */
+function initials(name: string) {
+  const words = name
+    .replace(/\(.*?\)/g, "")
+    .split(/\s+/)
+    .filter((w) => w && !/^(prof|dr|assoc|engr|arc|mr|mrs|ms)\.?$/i.test(w))
+  return (words[0]?.[0] ?? "") + (words.length > 1 ? words[words.length - 1][0] : "")
+}
+
+/** Card modelled on Princeton Admission's faculty profiles: bordered card, near-square
+ * photo, name, title, then an underlined "Read more". */
 function StaffCard({ member, context }: { member: StaffPerson; context?: string }) {
-  const content = (
-    <div className="flex flex-col text-center">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-gray-100 shadow-md">
+  const href = member.slug ? `/staff/${member.slug}` : null
+
+  return (
+    <article className="group relative flex h-full flex-col border-2 border-gold bg-white">
+      <div className="relative aspect-[15/16] overflow-hidden bg-sand">
         {member.image ? (
           <Image
             src={member.image}
             alt={member.name}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover object-top"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <User className="h-12 w-12 text-gray-300" strokeWidth={1.5} />
+            <span className="text-[48px] font-normal tracking-wide text-navy/40 [font-family:var(--font-milliard)]">
+              {initials(member.name)}
+            </span>
           </div>
         )}
       </div>
-      <h3 className="mt-4 font-semibold text-[24px] leading-[32px] text-navy">{member.name}</h3>
-      <p className="mt-1 font-normal text-[16px] leading-[32px] text-[#333435] [font-family:var(--font-manrope)]">
-        {member.title}
-      </p>
-      {context && (
-        <p className="mt-1 text-[13px] font-medium uppercase tracking-wide text-gold">{context}</p>
-      )}
-    </div>
+      <div className="flex flex-1 flex-col px-6 pb-8 pt-7">
+        <h3 className="text-[24px] font-normal leading-[30px] text-dark">{member.name}</h3>
+        <p className="mt-1 text-[16px] leading-[26px] text-dark">{member.title}</p>
+        {context && <p className="mt-1 text-[14px] leading-[22px] text-gray-500">{context}</p>}
+        {href && (
+          <Link
+            href={href}
+            aria-label={`Read more about ${member.name}`}
+            className="mt-5 self-start border-b-2 border-gold pb-0.5 text-[16px] font-bold uppercase tracking-wide text-dark transition-colors after:absolute after:inset-0 hover:text-navy"
+          >
+            Read more
+          </Link>
+        )}
+      </div>
+    </article>
   )
-
-  if (member.slug) {
-    return (
-      <Link href={`/staff/${member.slug}`} className="block transition-opacity hover:opacity-80">
-        {content}
-      </Link>
-    )
-  }
-
-  return content
 }
 
 /** Rows of 3 or fewer get a 3-column grid (bigger cards filling the row), matching how the
@@ -52,6 +63,58 @@ function StaffCard({ member, context }: { member: StaffPerson; context?: string 
 function gridColsClass(count: number) {
   if (count <= 3) return "grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
   return "grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+}
+
+/** Staff-only accordion row (Estudiar style): big bold heading, a large thin chevron, and a
+ * dark line underneath; no fill. The shared Accordion is left alone. */
+function FacultyRow({
+  heading,
+  count,
+  defaultOpen,
+  children,
+}: {
+  heading: string
+  count: number
+  defaultOpen?: boolean
+  children: ReactNode
+}) {
+  const [open, setOpen] = useState(defaultOpen ?? false)
+
+  return (
+    <div className="border-b border-dark">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="group flex w-full items-center justify-between gap-6 py-8 text-left md:py-10"
+      >
+        <span className="text-[22px] font-bold leading-[30px] text-dark [font-family:var(--font-milliard)] md:text-[28px] md:leading-[36px]">
+          {heading}
+          <span className="ml-3 align-middle text-[15px] font-normal text-gray-500 [font-family:var(--font-lato)]">{count} staff</span>
+        </span>
+        <ChevronDown
+          aria-hidden
+          strokeWidth={1.75}
+          className={`h-8 w-8 flex-shrink-0 text-dark transition-transform duration-500 ease-in-out md:h-10 md:w-10 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div
+          className={`overflow-hidden transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
+            open ? "visible opacity-100" : "invisible opacity-0"
+          }`}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 type FlatMatch = { member: StaffPerson; context: string }
@@ -103,36 +166,30 @@ function StaffDirectoryClient() {
         ) : (
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {allMatches.map(({ member, context }, i) => (
-              <Reveal key={`${member.slug ?? member.name}-${context}`} delay={(i % 4) * 80}>
+              <Reveal key={`${member.slug ?? member.name}-${context}`} delay={(i % 4) * 80} className="h-full">
                 <StaffCard member={member} context={context} />
               </Reveal>
             ))}
           </div>
         )
       ) : (
-        <div className="space-y-4">
+        <div>
           {staffFaculties.map((faculty, fi) => {
             const total =
               faculty.leadership.length +
               faculty.departments.reduce((sum, d) => sum + d.members.length, 0)
             return (
-              <Accordion
+              <FacultyRow
                 key={faculty.heading}
+                heading={faculty.heading}
+                count={total}
                 defaultOpen={fi === 0}
-                title={
-                  <span className="flex items-center gap-3">
-                    {faculty.heading}
-                    <span className="rounded-full bg-navy/10 px-2.5 py-0.5 text-sm font-semibold text-navy">
-                      {total}
-                    </span>
-                  </span>
-                }
               >
-                <div className="px-6 py-8">
+                <div className="pb-14 pt-2">
                   {faculty.leadership.length > 0 && (
                     <div className={gridColsClass(faculty.leadership.length)}>
                       {faculty.leadership.map((member, i) => (
-                        <Reveal key={member.slug ?? member.name} delay={(i % 4) * 80}>
+                        <Reveal key={member.slug ?? member.name} delay={(i % 4) * 80} className="h-full">
                           <StaffCard member={member} />
                         </Reveal>
                       ))}
@@ -146,7 +203,7 @@ function StaffDirectoryClient() {
                       </h3>
                       <div className={gridColsClass(dept.members.length)}>
                         {dept.members.map((member, i) => (
-                          <Reveal key={member.slug ?? member.name} delay={(i % 4) * 80}>
+                          <Reveal key={member.slug ?? member.name} delay={(i % 4) * 80} className="h-full">
                             <StaffCard member={member} />
                           </Reveal>
                         ))}
@@ -154,7 +211,7 @@ function StaffDirectoryClient() {
                     </div>
                   ))}
                 </div>
-              </Accordion>
+              </FacultyRow>
             )
           })}
         </div>

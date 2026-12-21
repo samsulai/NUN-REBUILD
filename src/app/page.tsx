@@ -2,11 +2,13 @@ import type { Metadata } from "next"
 import Hero from "@/components/Hero"
 import AboutUniversitySection from "@/components/AboutUniversitySection"
 import Programs from "@/components/Programs"
-import CampusLifeFeature from "@/components/CampusLifeFeature"
+// import CampusLifeFeature from "@/components/CampusLifeFeature"
+import CampusStatement from "@/components/CampusStatement"
 import Testimonials from "@/components/Testimonials"
 import AlumniNetwork from "@/components/AlumniNetwork"
 // import Usp from "@/components/Usp"
-import News from "@/components/News"
+// import News from "@/components/News"
+import FeaturedNews from "@/components/FeaturedNews"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -21,8 +23,10 @@ function Home() {
       <Hero />
       <AboutUniversitySection />
       <Programs />
-      <News />
-      <CampusLifeFeature />
+      {/* <News /> */}
+      <FeaturedNews />
+      {/* <CampusLifeFeature /> */}
+      <CampusStatement />
       <Testimonials />
       <AlumniNetwork />
       {/* <Usp /> */}

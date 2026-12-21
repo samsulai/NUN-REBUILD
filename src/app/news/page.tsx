@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import Reveal from "@/components/Reveal"
 import { getPostsPage, NEWS_PAGE_SIZE, WP_CATEGORY } from "@/lib/wordpress"
 
@@ -105,29 +106,43 @@ async function NewsEvents({ searchParams }: { searchParams: SearchParams }) {
 
         <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((item, i) => (
-            <Reveal key={item.slug} delay={(i % 3) * 100}>
-              <article className="group">
-                <Link href={`/news/${item.slug}`} className="relative block aspect-[16/10] w-full overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </Link>
-                <p className="mb-2 mt-4 italic font-medium text-[15px] leading-[28px] uppercase tracking-widest text-gold">
-                  News
-                </p>
-                <h3 className="font-medium text-[19px] leading-[30px] text-navy">
-                  <Link href={`/news/${item.slug}`} className="hover:underline">
-                    {item.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 font-bold text-[17px] leading-[32px] uppercase tracking-wide text-gray-900">
-                  {item.date}
-                </p>
-              </article>
+            <Reveal key={item.slug} delay={(i % 3) * 100} className="h-full">
+              {/* Harvard-style hover: a green block slides out from behind the card. */}
+              <Link href={`/news/${item.slug}`} className="group relative block h-full">
+                <span
+                  aria-hidden
+                  className="absolute inset-0 bg-gold opacity-0 transition-all duration-300 ease-out group-hover:translate-x-3 group-hover:translate-y-3 group-hover:opacity-100 group-focus-visible:translate-x-3 group-focus-visible:translate-y-3 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                />
+                <article className="relative flex h-full flex-col bg-sand">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="mb-2 italic font-medium text-[15px] leading-[28px] uppercase tracking-widest text-gold">
+                      News
+                    </p>
+                    <h3 className="font-medium text-[19px] leading-[30px] text-navy group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 font-bold text-[17px] leading-[32px] uppercase tracking-wide text-gray-900">
+                      {item.date}
+                    </p>
+                    <div className="mt-auto pt-5">
+                      <ArrowRight
+                        aria-hidden
+                        className="h-5 w-5 text-navy transition-transform duration-300 group-hover:translate-x-1.5"
+                        strokeWidth={2}
+                      />
+                    </div>
+                  </div>
+                </article>
+              </Link>
             </Reveal>
           ))}
         </div>
