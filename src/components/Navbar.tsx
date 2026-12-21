@@ -1,11 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { ChevronDown, Search, X } from "lucide-react"
 import logo from "../assets/nile-logo.svg"
+import MenuDrawer from "./MenuDrawer"
 import SearchOverlay from "./SearchOverlay"
 import type { SearchEntry } from "@/data/siteIndex"
 
@@ -117,9 +118,29 @@ function Navbar({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const isSps = pathname.startsWith("/sps")
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+  const headerRef = useRef<HTMLElement>(null)
+  const [panelTop, setPanelTop] = useState(0)
+  // Last dropdown shown, so the panel keeps its content while it slides away
+  const [shownMenu, setShownMenu] = useState<string | null>(null)
+
+  // Keep the mega panel filling the rest of the screen, even as the page scrolls
+  useEffect(() => {
+    if (!openMenu) return
+    const update = () => setPanelTop(headerRef.current?.getBoundingClientRect().bottom ?? 0)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [openMenu])
 
   return (
     <header
+      ref={headerRef}
       className="sticky top-0 z-50 border-b border-gray-200 bg-white"
       onMouseLeave={() => setOpenMenu(null)}
     >
@@ -149,7 +170,10 @@ function Navbar({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <div
               key={link.label}
               className="relative"
-              onMouseEnter={() => setOpenMenu(link.dropdown ? link.label : null)}
+              onMouseEnter={() => {
+                setOpenMenu(link.dropdown ? link.label : null)
+                if (link.dropdown) setShownMenu(link.label)
+              }}
             >
               {link.to ? (
                 <Link
@@ -174,51 +198,11 @@ function Navbar({ searchIndex }: { searchIndex: SearchEntry[] }) {
                 </a>
               )}
 
-              {link.dropdown && openMenu === link.label && (
-                <div className="animate-fade-in-up absolute left-0 top-full z-50 pt-4">
-                  <div className="flex divide-x divide-gray-200 whitespace-nowrap border border-gray-100 bg-white shadow-xl">
-                    {link.dropdown.columns.map((col) => (
-                      <div key={col.heading} className="px-8 py-8">
-                        <h3 className="mb-4 text-base font-bold text-navy">{col.heading}</h3>
-                        <ul className="space-y-6">
-                          {col.links.map((item) => {
-                            const linkClass =
-                              "not-italic font-normal text-[16px] leading-[28px] text-[#333435] hover:text-navy"
-                            const isExternal = item.to?.startsWith("http")
-                            return (
-                              <li key={item.label}>
-                                {isExternal ? (
-                                  <a
-                                    href={item.to as string}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={linkClass}
-                                  >
-                                    {item.label}
-                                  </a>
-                                ) : item.to ? (
-                                  <Link href={item.to} className={linkClass}>
-                                    {item.label}
-                                  </Link>
-                                ) : (
-                                  <a href="#" className={linkClass}>
-                                    {item.label}
-                                  </a>
-                                )}
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5 lg:ml-6">
           <button
             type="button"
             aria-label={searchOpen ? "Close search" : "Open search"}
@@ -240,7 +224,7 @@ function Navbar({ searchIndex }: { searchIndex: SearchEntry[] }) {
             {!isSps && (
               <a
                 href="#"
-                className="flex items-center gap-1 rounded bg-navy px-5 py-2.5 text-base font-medium text-white transition-all hover:scale-105 hover:bg-navy-light"
+                className="hidden items-center gap-1.5 rounded-full bg-navy px-6 py-2.5 text-base font-medium text-white transition-colors hover:bg-navy-light sm:flex"
               >
                 Apply now
                 <ChevronDown
@@ -275,8 +259,101 @@ function Navbar({ searchIndex }: { searchIndex: SearchEntry[] }) {
               </div>
             )}
           </div>
+
+          {/* Hamburger: two sharp bars, like mdx.ac.ae */}
+          <button
+            type="button"
+            onClick={() => {
+              setOpenMenu(null)
+              setMenuOpen(true)
+            }}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            className="group/burger flex h-10 w-10 flex-col items-center justify-center gap-[7px]"
+          >
+            <span className="block h-[2.5px] w-7 bg-navy transition-all duration-300 group-hover/burger:w-5" />
+            <span className="block h-[2.5px] w-7 bg-navy" />
+          </button>
         </div>
       </div>
+
+      {/* Desktop mega panel: full-width navy, mdx.ac.ae style */}
+      {(() => {
+        const active = (isSps ? spsLinks : links).find((l) => l.label === shownMenu && l.dropdown)
+        const isOpen = !!active && openMenu === active.label
+        const items = active?.dropdown?.columns.flatMap((c) => c.links) ?? []
+        const colCount = Math.max(1, Math.min(4, Math.ceil(items.length / 4)))
+        const perCol = Math.ceil(items.length / colCount)
+        const cols = Array.from({ length: colCount }, (_, i) => items.slice(i * perCol, (i + 1) * perCol))
+        const linkClass =
+          "text-[19px] font-medium leading-[27px] text-white transition-colors duration-200 hover:text-gold-light"
+        return (
+          <div
+            aria-hidden={!isOpen}
+            className={`absolute inset-x-0 top-full hidden overflow-hidden bg-navy text-white transition-[clip-path] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block ${
+              isOpen
+                ? "duration-[900ms] [clip-path:inset(0_0_0_0)]"
+                : "pointer-events-none duration-500 [clip-path:inset(0_0_100%_0)]"
+            }`}
+            style={{ height: `calc(100dvh - ${panelTop}px + 4px)` }}
+          >
+            {/* Dotted map of Nigeria with a pin on Abuja (mdx.ac.ae style) */}
+            <div aria-hidden className="pointer-events-none absolute left-10 top-[170px] w-[300px] xl:w-[340px]">
+              <Image src="/nigeria-dots.svg" alt="" width={484} height={390} className="w-full opacity-30" />
+              {/* Pin tip sits on Abuja (7.49°E, 9.06°N) in the map's coordinates */}
+              <svg
+                viewBox="0 0 24 32"
+                className="absolute left-[40.4%] top-[50.2%] h-8 w-6 -translate-x-1/2 -translate-y-full drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
+              >
+                <path
+                  d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 32 12 32s12-11.2 12-20.1C24 5.3 18.6 0 12 0z"
+                  fill="#75b947"
+                />
+                <circle cx="12" cy="11.5" r="4.2" fill="#1b4e9e" />
+              </svg>
+            </div>
+            {active && (
+            <div
+              key={active.label}
+              className="animate-mega-content relative grid grid-cols-[minmax(0,26fr)_minmax(0,74fr)] gap-10 px-10 pb-16 pt-12"
+            >
+              <p className="text-[34px] font-black uppercase leading-[1.05] [font-family:var(--font-milliard)] xl:text-[40px]">
+                {active.label}
+              </p>
+              <div className="grid grid-cols-4">
+                {cols.map((col, i) => (
+                  <ul key={i} className="space-y-[26px] border-l border-white/20 pl-6 pr-6">
+                    {col.map((item) => (
+                      <li key={item.label}>
+                        {item.to?.startsWith("http") ? (
+                          <a href={item.to} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                            {item.label}
+                          </a>
+                        ) : item.to ? (
+                          <Link href={item.to} onClick={() => setOpenMenu(null)} className={linkClass}>
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <a href="#" className={linkClass}>
+                            {item.label}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+            )}
+          </div>
+        )
+      })()}
+
+      <MenuDrawer
+        open={menuOpen}
+        onClose={closeMenu}
+        sections={isSps ? spsLinks : links}
+      />
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} searchIndex={searchIndex} />
     </header>

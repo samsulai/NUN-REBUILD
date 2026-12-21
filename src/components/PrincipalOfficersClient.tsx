@@ -1,16 +1,29 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { X } from "lucide-react"
+import { ArrowRight, Mail, Phone, X } from "lucide-react"
+import BlockHero from "@/components/BlockHero"
 import Reveal from "@/components/Reveal"
 import Image from "next/image"
+import Link from "next/link"
 
 type Officer = {
   image: string
   name: string
   title: string
   bio: string[]
+  // Placeholder contacts until the real ones arrive.
+  phone: string
+  email: string
 }
+
+// Header photo: the main Nile University building, slightly darkened.
+const heroPhotos = [
+  { src: "/DSC08719-1.avif", alt: "The main Nile University of Nigeria building", position: "50% 45%" },
+]
+
+const DUMMY_PHONE = "000-000-0000"
+const DUMMY_EMAIL = "name@example.com"
 
 const DUMMY_BIO = [
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent euismod, nisl eget ultricies aliquam, nunc nisl aliquet nunc, quis aliquam nisl nunc quis nisl. This is placeholder biography copy and will be replaced with the officer's real profile.",
@@ -22,6 +35,8 @@ const vc: Officer = {
   name: "Prof. Dilli Dogo, FNAMed",
   title: "Vice-Chancellor",
   bio: DUMMY_BIO,
+    phone: DUMMY_PHONE,
+    email: DUMMY_EMAIL,
 }
 
 const officers: Officer[] = [
@@ -30,27 +45,38 @@ const officers: Officer[] = [
     name: "Prof. Saleh Abdullahi",
     title: "Deputy Vice-Chancellor (Academics)",
     bio: DUMMY_BIO,
+    phone: DUMMY_PHONE,
+    email: DUMMY_EMAIL,
   },
   {
     image: "/Principal%20Officers/dvc.avif",
     name: "Prof. A. Prema Kirubakaran",
     title: "Deputy Vice-Chancellor (Central Admin)",
     bio: DUMMY_BIO,
+    phone: DUMMY_PHONE,
+    email: DUMMY_EMAIL,
   },
   {
     image: "/Principal%20Officers/reg.jpg",
     name: "Dr. Modupe Fausat Aleshinloye",
     title: "Ag. Registrar",
     bio: DUMMY_BIO,
+    phone: DUMMY_PHONE,
+    email: DUMMY_EMAIL,
   },
   {
     image: "/Principal%20Officers/lib.avif",
     name: "Prof. Christopher Nkiko",
     title: "University Librarian",
     bio: DUMMY_BIO,
+    phone: DUMMY_PHONE,
+    email: DUMMY_EMAIL,
   },
 ]
 
+/** Borderless card: tall portrait, then a bold name and title. On hover (or keyboard focus) a
+ * navy panel with the officer's bio and contacts slides up over the photo; clicking opens the
+ * full profile modal. */
 function OfficerCard({
   officer,
   onOpen,
@@ -62,21 +88,36 @@ function OfficerCard({
     <button
       type="button"
       onClick={() => onOpen(officer)}
-      className="group flex h-full w-full flex-col rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+      className="group flex h-full w-full flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
     >
-      <div className="relative aspect-[4/5] flex-shrink-0 overflow-hidden rounded-lg">
+      <div className="relative aspect-[5/8] w-full overflow-hidden bg-sand">
         <Image
           src={officer.image}
           alt={officer.name}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover object-top"
         />
+        <div
+          aria-hidden
+          className="absolute inset-0 flex translate-y-full flex-col bg-navy px-8 py-10 text-white transition-[translate] duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[translate] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+        >
+          <p className="line-clamp-[12] text-[16px] leading-[26px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-hover:delay-[300ms] group-focus-visible:opacity-100 motion-reduce:opacity-100">{officer.bio[0]}</p>
+          <div className="mt-auto pt-6 opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-hover:delay-[300ms] group-focus-visible:opacity-100 motion-reduce:opacity-100">
+            <p className="text-[16px] font-bold">Contacts:</p>
+            <p className="mt-3 flex items-center gap-3 text-[16px]">
+              <Phone className="h-4 w-4 flex-shrink-0" strokeWidth={2.25} />
+              {officer.phone}
+            </p>
+            <p className="mt-2 flex items-center gap-3 break-all text-[16px]">
+              <Mail className="h-4 w-4 flex-shrink-0" strokeWidth={2.25} />
+              {officer.email}
+            </p>
+          </div>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col justify-center px-2 py-5">
-        <h3 className="font-semibold text-[20px] leading-[28px] text-navy">{officer.name}</h3>
-        <p className="mt-1 font-normal text-[15px] leading-[24px] text-gray-500">{officer.title}</p>
-      </div>
+      <h3 className="mt-7 text-[28px] font-bold leading-[34px] text-dark">{officer.name}</h3>
+      <p className="mt-2 text-[18px] leading-[28px] text-dark">{officer.title}</p>
     </button>
   )
 }
@@ -152,57 +193,66 @@ function PrincipalOfficersClient() {
 
   return (
     <div>
-      <div className="relative flex min-h-[320px] items-center overflow-hidden bg-navy py-14 md:min-h-[380px]">
-        <Image
-          src="/Rising Sun.avif"
-          alt=""
-          fill
-          sizes="100vw" priority
-          className="pointer-events-none object-contain object-right opacity-30"
-        />
-        <div className="relative mx-auto w-full max-w-7xl px-6 md:px-10">
-          <Reveal>
-            <h1 className="font-extrabold text-[40px] leading-[44px] text-white md:text-[55px] md:leading-[60px]">
-              Principal Officers
-            </h1>
-          </Reveal>
-        </div>
-      </div>
+      <BlockHero
+        photos={heroPhotos}
+        dim
+        eyebrow="Our Leadership"
+        title="Principal Officers"
+        description="Meet the Vice-Chancellor and principal officers leading Nile University of Nigeria."
+      />
 
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-        <Reveal>
-          <div className="mx-auto mb-16 max-w-xs">
-            <button
-              type="button"
-              onClick={() => setActive(vc)}
-              className="group flex w-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+      {/* Vice-Chancellor feature: text left, portrait right with a green block offset behind it. */}
+      <section className="mx-auto max-w-7xl px-6 pb-20 pt-20 md:px-10 md:pb-28 md:pt-32">
+        <div className="grid items-center gap-12 md:grid-cols-[2fr_3fr] md:gap-24">
+          <Reveal>
+            <h2 className="text-[36px] font-bold leading-[42px] text-dark md:text-[48px] md:leading-[56px]">
+              {vc.name}
+            </h2>
+            <p className="mt-4 text-[17px] leading-[26px] text-gray-500">{vc.title}</p>
+            <Link
+              href="/vice-chancellors-welcome"
+              className="group/link mt-8 inline-flex items-center gap-2 text-[16px] font-bold text-navy underline-offset-4 hover:underline"
             >
-              <div className="relative aspect-[4/5] overflow-hidden">
+              Read the Vice-Chancellor&apos;s welcome
+              <ArrowRight
+                aria-hidden
+                className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1"
+              />
+            </Link>
+          </Reveal>
+          <Reveal>
+            {/* Wide landscape crop with a green block peeking out at the bottom-right corner. */}
+            <div className="relative mr-5 md:mr-8">
+              <div className="absolute -bottom-5 -right-5 h-[47%] w-[45%] bg-gold md:-bottom-8 md:-right-8" aria-hidden />
+              <div className="relative aspect-[6/5] overflow-hidden bg-sand">
                 <Image
                   src={vc.image}
                   alt={vc.name}
                   fill
-                  sizes="320px"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  sizes="(min-width: 768px) 680px, 100vw"
+                  className="object-cover object-[50%_15%]"
                 />
               </div>
-              <div className="px-4 py-6">
-                <h2 className="font-semibold text-[20px] leading-[28px] text-navy">{vc.name}</h2>
-                <p className="mt-1 font-normal text-[15px] leading-[24px] text-gray-500">{vc.title}</p>
-                <span className="mx-auto mt-3 block h-1 w-12 rounded bg-gold" />
-              </div>
-            </button>
-          </div>
-        </Reveal>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Other principal officers */}
+      <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10 md:pb-28">
+        <Reveal>
+          <h2 className="mb-12 text-[36px] font-bold leading-tight text-dark md:text-[48px]">
+            Senior Officers
+          </h2>
+        </Reveal>
+        <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {officers.map((officer, i) => (
             <Reveal key={officer.name} delay={i * 80} className="h-full">
               <OfficerCard officer={officer} onOpen={setActive} />
             </Reveal>
           ))}
         </div>
-      </div>
+      </section>
 
       {active && <OfficerModal officer={active} onClose={() => setActive(null)} />}
     </div>
