@@ -31,7 +31,7 @@ const rawPages: SearchEntry[] = [
   { label: "Mystique Magazine", to: "/mystique-magazine", group: "Page" },
   { label: "News & Events", to: "/news", group: "Page" },
   { label: "Nile Consult & Services Ltd.", to: "https://nileconsultservices.com/", group: "Page" },
-  { label: "Nile Online", to: "https://online.nileuniversity.edu.ng/", group: "Page" },
+  { label: "Nile Digital Education", to: "https://online.nileuniversity.edu.ng/", group: "Page" },
   { label: "Nile Welcome Booklet", to: "/welcome-booklet", group: "Page" },
   { label: "Organisation Chart", to: "/organisation-chart", group: "Page" },
   { label: "Our Partners", to: "/partners", group: "Page" },

@@ -46,8 +46,8 @@ function AboutUniversitySection() {
 
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-[110px]">
+      <div className="mx-auto max-w-[1360px] px-4 py-16 md:px-6 md:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-[96px]">
           <Reveal>
             <div className="relative">
               <div className="absolute -bottom-5 -right-5 hidden h-[85%] w-[85%] rounded-2xl bg-gold md:block" />
@@ -64,13 +64,10 @@ function AboutUniversitySection() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-0.5 w-8 bg-gold" />
-              <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-navy">
-                About Nile
-              </span>
-            </div>
-            <h2 className="mb-5 text-[32px] font-bold leading-[38px] text-navy md:text-[40px] md:leading-[46px]">
+            <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
+              Beyond Degrees
+            </p>
+            <h2 className="mb-5 text-[32px] font-bold leading-[38px] text-navy md:text-[42px] md:leading-[48px]">
               Welcome to Nile University of Nigeria
             </h2>
             <div className="mb-8 space-y-4 text-[17px] leading-[28px] text-dark">

@@ -27,7 +27,7 @@ const columns = [
       { label: "Postgraduate Degrees", to: "/postgraduate" },
       { label: "Nile Consult & Services Ltd.", to: "https://nileconsultservices.com/" },
       { label: "Nile Business School", to: null },
-      { label: "Nile Online", to: "https://online.nileuniversity.edu.ng/" },
+      { label: "Nile Digital Education", to: "https://online.nileuniversity.edu.ng/" },
     ],
   },
   {

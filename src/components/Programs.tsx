@@ -65,7 +65,7 @@ const pathways: Pathway[] = [
       "Business education for professionals and entrepreneurs, blending industry practice with academic rigour.",
     links: [
       { label: "Nile Business School", to: "https://online.nileuniversity.edu.ng/nile-business-school/" },
-      { label: "Nile Online", to: "https://online.nileuniversity.edu.ng/" },
+      { label: "Nile Digital Education", to: "https://online.nileuniversity.edu.ng/" },
     ],
     panel: "bg-[#c2185b] text-white",
     divider: "border-white/30",

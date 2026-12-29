@@ -2,8 +2,21 @@ import { Quote } from "lucide-react"
 import Reveal from "./Reveal"
 import { testimonials } from "../data/testimonials"
 
-// One accent for every card: green top edge, gold (mustard) stars.
-const ACCENT = { border: "border-gold" }
+// Cards rotate through the brand colours; each quote mark matches its card's top edge.
+const ACCENTS = [
+  { border: "border-gold", quote: "fill-gold text-gold" },
+  { border: "border-navy", quote: "fill-navy text-navy" },
+  { border: "border-[#c2185b]", quote: "fill-[#c2185b] text-[#c2185b]" },
+  { border: "border-mustard", quote: "fill-mustard text-mustard" },
+]
+
+/** Rotate through the accents, but never let the last card share a colour with the first one,
+ * since the scrolling loop places them side by side. */
+function accentIndex(position: number, count: number) {
+  const index = position % ACCENTS.length
+  if (count > 1 && position === count - 1 && index === 0) return 2
+  return index
+}
 
 function initials(name: string) {
   return name
@@ -40,13 +53,15 @@ function Testimonials() {
           <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_48px,black_calc(100%-48px),transparent)]">
             <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-8 group-hover:[animation-play-state:paused]">
               {loop.map((t, i) => {
-                const accent = ACCENT
+                // Colour by position in the original list, so the duplicated copy used for the seamless
+                // loop matches the first one exactly.
+                const accent = ACCENTS[accentIndex(i % testimonials.length, testimonials.length)]
                 return (
                   <div
                     key={`${t.name}-${i}`}
                     className={`flex w-[85vw] shrink-0 flex-col rounded-lg border-t-4 bg-white p-8 shadow-sm sm:w-[360px] lg:w-[400px] ${accent.border}`}
                   >
-                    <Quote aria-hidden className="mb-4 h-8 w-8 rotate-180 fill-gold text-gold" strokeWidth={1} />
+                    <Quote aria-hidden className={`mb-4 h-8 w-8 rotate-180 ${accent.quote}`} strokeWidth={1} />
                     <p className="mb-8 flex-1 text-[15px] leading-[26px] text-[#333435]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
