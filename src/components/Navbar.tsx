@@ -18,7 +18,7 @@ type NavLink = { label: string; to: string | null; dropdown?: Dropdown }
 const aboutDropdown: Dropdown = {
   columns: [
     {
-      heading: "Leadership & reports",
+      heading: "Leadership & Reports",
       links: [
         { label: "Vice Chancellor's Welcome Message", to: "/vice-chancellors-welcome" },
         { label: "Organisation Chart", to: "/organisation-chart" },
@@ -44,7 +44,7 @@ const aboutDropdown: Dropdown = {
 const studyDropdown: Dropdown = {
   columns: [
     {
-      heading: "Admissions & programmes",
+      heading: "Admissions & Programmes",
       links: [
         { label: "Screen Now (Undergraduate Screening Portal)", to: null },
         { label: "Apply Now (Postgraduate)", to: null },
@@ -52,7 +52,7 @@ const studyDropdown: Dropdown = {
         { label: "Postgraduate Courses", to: "/postgraduate" },
         { label: "School of Preliminary Studies", to: "/sps" },
         { label: "Nile Consult & Services Ltd.", to: "https://nileconsultservices.com/" },
-        { label: "Nile Online", to: "https://online.nileuniversity.edu.ng/" },
+        { label: "Nile Digital Education", to: "https://online.nileuniversity.edu.ng/" },
       ],
     },
     {
@@ -73,7 +73,7 @@ const studyDropdown: Dropdown = {
 const studentLifeDropdown: Dropdown = {
   columns: [
     {
-      heading: "Student experience",
+      heading: "Student Experience",
       links: [
         { label: "Virtual Tour", to: "/virtual-tour" },
         { label: "Student Experience", to: "/student-services" },
@@ -81,7 +81,7 @@ const studentLifeDropdown: Dropdown = {
       ],
     },
     {
-      heading: "Resources & activities",
+      heading: "Resources & Activities",
       links: [
         { label: "Student Handbook", to: null },
         { label: "Clubs & Activities", to: null },
@@ -99,10 +99,10 @@ const applyLinks: DropdownLink[] = [
 
 const links: NavLink[] = [
   { label: "About Nile", to: null, dropdown: aboutDropdown },
-  { label: "Study & admissions", to: null, dropdown: studyDropdown },
+  { label: "Study & Admissions", to: null, dropdown: studyDropdown },
   { label: "Campus Life", to: null, dropdown: studentLifeDropdown },
-  { label: "News & media", to: "/news" },
-  { label: "Contact us", to: "/contact" },
+  { label: "News & Media", to: "/news" },
+  { label: "Contact Us", to: "/contact" },
   { label: "Blog", to: "/blog" },
 ]
 
@@ -219,23 +219,23 @@ function Navbar({ searchIndex }: { searchIndex: SearchEntry[] }) {
 
           <div
             className="relative"
-            onMouseEnter={() => setOpenMenu("Apply now")}
+            onMouseEnter={() => setOpenMenu("Apply Now")}
           >
             {!isSps && (
               <a
                 href="#"
                 className="hidden items-center gap-1.5 rounded-full bg-navy px-6 py-2.5 text-base font-medium text-white transition-colors hover:bg-navy-light sm:flex"
               >
-                Apply now
+                Apply Now
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-200 ${
-                    openMenu === "Apply now" ? "rotate-180" : ""
+                    openMenu === "Apply Now" ? "rotate-180" : ""
                   }`}
                 />
               </a>
             )}
 
-            {!isSps && openMenu === "Apply now" && (
+            {!isSps && openMenu === "Apply Now" && (
               <div className="animate-fade-in-up absolute right-0 top-full z-50 pt-4">
                 <ul className="w-56 space-y-1 border border-gray-100 bg-white/90 p-3 shadow-xl backdrop-blur-md">
                   {applyLinks.map((item) => {

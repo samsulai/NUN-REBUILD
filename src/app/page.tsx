@@ -3,7 +3,8 @@ import Hero from "@/components/Hero"
 import AboutUniversitySection from "@/components/AboutUniversitySection"
 import Programs from "@/components/Programs"
 // import CampusLifeFeature from "@/components/CampusLifeFeature"
-import CampusStatement from "@/components/CampusStatement"
+// import CampusStatement from "@/components/CampusStatement"
+import LifeAtNile from "@/components/LifeAtNile"
 import Testimonials from "@/components/Testimonials"
 import AlumniNetwork from "@/components/AlumniNetwork"
 // import Usp from "@/components/Usp"
@@ -26,7 +27,8 @@ function Home() {
       {/* <News /> */}
       <FeaturedNews />
       {/* <CampusLifeFeature /> */}
-      <CampusStatement />
+      {/* <CampusStatement /> */}
+      <LifeAtNile />
       <Testimonials />
       <AlumniNetwork />
       {/* <Usp /> */}
